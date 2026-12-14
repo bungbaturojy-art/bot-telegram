@@ -1,0 +1,13 @@
+[project]
+name = "bot-telegram"
+version = "0.1.0"
+description = ""
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.168.1",
+    "google-genai>=3.9.0",
+    "httpx",
+    "python-dotenv",
+    "python-telegram-bot>=22.8",
+]
