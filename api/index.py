@@ -2,7 +2,7 @@ import os
 
 import httpx
 from dotenv import load_dotenv
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, Header, HTTPException
 from google import genai
 
 load_dotenv()
@@ -28,7 +28,13 @@ def tanya_ai(prompt: str) -> str:
 
 
 @app.post("/webhook")
-async def webhook(update: dict):
+async def webhook(
+    update: dict,
+    secret_token: str | None = Header(None, alias="X-Telegram-Bot-Api-Secret-Token"),
+):
+    if secret_token != os.getenv("TELEGRAM_WEBHOOK_SECRET"):
+        raise HTTPException(status_code=403, detail="Forbidden")
+
     message = update.get("message") or {}
     text = message.get("text")
     chat_id = (message.get("chat") or {}).get("id")
