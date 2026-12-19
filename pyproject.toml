@@ -10,4 +10,8 @@ dependencies = [
     "httpx",
     "python-dotenv",
     "python-telegram-bot>=22.8",
+    "vercel-schedules>=0.1.5",
 ]
+
+[tool.vercel]
+entrypoint = "api.index:app"

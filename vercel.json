@@ -1,15 +1,10 @@
 {
   "version": 2,
-  "builds": [
-    {
-      "src": "api/index.py",
-      "use": "@vercel/python"
+  "schedules": {
+    "jobs": {
+      "root": ".",
+      "entrypoint": "scheduled_tasks",
+      "runtime": "python"
     }
-  ],
-  "routes": [
-    {
-      "src": "/webhook",
-      "dest": "api/index.py"
-    }
-  ]
+  }
 }
